@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# backend generated artifacts
+app/backend/__pycache__/
+app/backend/stg_beta_matrix.csv
+app/backend/stg_promoter_clean.csv

@@ -15,9 +15,8 @@ export const useRankings = ({ region, status, limit }: UseRankingsProps) => {
     const fetchRankings = useCallback(async () => {
         setIsLoading(true)
         try {
-            const res = await fetch(
-                `${process.env.NEXT_PUBLIC_API_URL}/api/rankings`
-            )
+            const api_url = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000'
+            const res = await fetch(`${api_url}/api/rankings`)
 
             if (!res.ok) throw new Error('Failed to fetch')
 
@@ -38,7 +37,8 @@ export const useRankings = ({ region, status, limit }: UseRankingsProps) => {
             setData(fetchedData)
             setError(null)
         } catch (err) {
-            setError('Failed to fetch rankings — is the API running?')
+            console.error('Failed to fetch rankings:', err)
+            setError('Failed to fetch rankings — is the API running on port 8000?')
         } finally {
             setIsLoading(false)
         }

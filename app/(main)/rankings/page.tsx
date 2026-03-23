@@ -56,23 +56,31 @@ export default function RankingsPage() {
                 </motion.button>
             </div>
 
-            {/* Stats Summary */}
+            {/* Stats Summary - Now using real data lengths */}
             <div className="grid grid-cols-4 gap-4">
                 <div className="p-4 bg-white/10 rounded-xl border border-white/20">
                     <p className="text-slate-400 text-sm">Total Genes</p>
-                    <p className="text-2xl font-bold text-white">12,847</p>
+                    <p className="text-2xl font-bold text-white">
+                        {isLoading ? '...' : rankings?.length.toLocaleString() || '0'}
+                    </p>
                 </div>
                 <div className="p-4 bg-white/10 rounded-xl border border-white/20">
                     <p className="text-slate-400 text-sm">Known Targets</p>
-                    <p className="text-2xl font-bold text-emerald-400">234</p>
+                    <p className="text-2xl font-bold text-emerald-400">
+                        {isLoading ? '...' : rankings?.filter(g => g.status === 'known').length.toLocaleString() || '0'}
+                    </p>
                 </div>
                 <div className="p-4 bg-white/10 rounded-xl border border-white/20">
                     <p className="text-slate-400 text-sm">Novel Candidates</p>
-                    <p className="text-2xl font-bold text-purple-400">1,247</p>
+                    <p className="text-2xl font-bold text-purple-400">
+                        {isLoading ? '...' : rankings?.filter(g => g.status === 'novel').length.toLocaleString() || '0'}
+                    </p>
                 </div>
                 <div className="p-4 bg-white/10 rounded-xl border border-white/20">
-                    <p className="text-slate-400 text-sm">Avg SHAP Coherence</p>
-                    <p className="text-2xl font-bold text-blue-400">0.89</p>
+                    <p className="text-slate-400 text-sm">Top Score</p>
+                    <p className="text-2xl font-bold text-blue-400">
+                        {isLoading ? '...' : (rankings?.[0]?.score.toFixed(3) || '0.000')}
+                    </p>
                 </div>
             </div>
 
